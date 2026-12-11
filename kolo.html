@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní ukázka: kolo štěstí, které si vždycky najde záminku, proč jste zrovna nevyhráli.">
+  <meta name="theme-color" content="#15122b">
+  <title>Kolo štěstí – Temné vzory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎰</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+ 
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Temné vzory – úvodní stránka">
+        <span class="brand__icon" aria-hidden="true">🕳️</span>
+        <span>Temné</span><span>vzory</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hlavni-nav" aria-label="Otevřít menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="site-nav" id="hlavni-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="cookies.html">Cookie peklo</a></li>
+          <li><a href="kosik.html">Košík pastí</a></li>
+          <li><a href="kolo.html" aria-current="page">Kolo štěstí</a></li>
+          <li><a href="odber.html">Zrušit odběr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+  
+    <section class="demo-hero">
+      <div class="container">
+        <h1>Kolo <span class="marker">štěstí</span></h1>
+        <p class="lead">Zatočte kolem a vyhrajte iPhone, auto nebo milion! Stačí zadat e-mail. Kolo je samozřejmě naprosto spravedlivé, na to se nemusíte ptát.</p>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Ukázkové kolo štěstí">
+      <div class="lucky">
+
+        <p class="lucky__live">🔥 Dnes už vyhrálo <strong id="winners">4 812</strong> lidí! Zbývá poslední výhra!</p>
+
+        <!-- Samotné kolo: segmenty vykreslí CSS conic-gradient, popisky jsou otočené o násobek 45° -->
+        <div class="wheel-wrap">
+          <div class="wheel-lights" aria-hidden="true"></div>
+          <div class="wheel-pointer" aria-hidden="true"></div>
+
+          <div class="wheel" id="wheel" role="img" aria-label="Kolo štěstí s osmi políčky: iPhone 17, sleva 3 %, auto, zkus znovu, dovolená, sleva 3 %, milion Kč, zkus znovu">
+            <div class="wheel__label" style="--i:0"><span>iPhone 17</span></div>
+            <div class="wheel__label" style="--i:1"><span>Sleva 3 %</span></div>
+            <div class="wheel__label" style="--i:2"><span>Auto</span></div>
+            <div class="wheel__label" style="--i:3"><span>Zkus znovu</span></div>
+            <div class="wheel__label" style="--i:4"><span>Dovolená</span></div>
+            <div class="wheel__label" style="--i:5"><span>Sleva 3 %</span></div>
+            <div class="wheel__label" style="--i:6"><span>Milion Kč</span></div>
+            <div class="wheel__label" style="--i:7"><span>Zkus znovu</span></div>
+            <div class="wheel__hub" aria-hidden="true">🎰</div>
+          </div>
+        </div>
+
+        <form class="lucky__form" id="lucky-form" novalidate>
+          <label for="lucky-email">Váš e-mail (pro převzetí výhry)</label>
+          <input type="email" id="lucky-email" name="email" placeholder="jmeno@example.cz" autocomplete="email">
+
+          <label class="check check--tiny">
+            <input type="checkbox" id="lucky-consent" checked>
+            <span class="check__box"></span>
+            <span class="check__text">Souhlasím se zasíláním obchodních sdělení, sdílením e-mailu s 214 partnery a s tím, že výhra může být symbolická.</span>
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--block" id="spin-btn">Zatočit kolem! 🎡</button>
+          <p class="shame" id="lucky-error" role="alert"></p>
+        </form>
+
+        <div class="lucky__result" id="lucky-result" role="status" aria-live="polite" hidden>
+          <h2 id="result-title"></h2>
+          <p id="result-text"></p>
+          <p class="coupon" id="coupon" hidden>
+            Váš kód: <strong>SLEVA3</strong>
+            <span>platí ještě <strong id="coupon-timer">01:00</strong> a jen při nákupu nad 5 000 Kč</span>
+          </p>
+          <button type="button" class="btn btn--ghost" id="lucky-reset" hidden>Zkusit znovu</button>
+        </div>
+
+        <p class="tiny lucky__count" id="spin-count">Využité pokusy: 0 ze 3</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="rozbor-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="rozbor-nadpis">Jak kolo „funguje“</h2>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <h3>Kolo není spravedlivé</h3>
+            <p>Výsledek je dopředu daný. Spoléhá se na efekt <strong>skoro-výhry</strong>: ukazatel zastaví těsně vedle hlavní ceny a mozek si říká „příště to vyjde“.</p>
+          </article>
+          <article class="card">
+            <h3>Cena je e-mail</h3>
+            <p>Hlavním cílem není dát vám výhru, ale získat kontakt a předzaškrtnutý souhlas s reklamou. Vaše pozornost je to skutečné zboží.</p>
+          </article>
+          <article class="card">
+            <h3>Falešná omezenost</h3>
+            <p>„Dnes už vyhrálo 4 812 lidí“ a „zbývá poslední výhra“ jsou vymyšlená čísla. Mají vás přimět jednat dřív, než si to stihnete rozmyslet.</p>
+          </article>
+        </div>
+
+        <div class="callout mt-lg">
+          <p><strong>Výsledek 3 % slevy:</strong> sleva platí minutu a při nákupu nad 5 000 Kč. Na papíře jste „vyhráli“, v praxi o to nikdo nestál. Tomu se říká <em>falešná odměna</em>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Author: Yarmolenko Maksym 2.D</p>
+    <a href="https://github.com/vase-jmeno/temne-vzory">GitHub</a>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/kolo.js"></script>
+</body>
+</html>

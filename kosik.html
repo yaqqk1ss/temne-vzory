@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní ukázka: falešný e-shop, kde se cena postupně mění, odpočet se resetuje a pojištění ponožek je předzaškrtnuté.">
+  <meta name="theme-color" content="#15122b">
+  <title>Košík pastí – Temné vzory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Temné vzory – úvodní stránka">
+        <span class="brand__icon" aria-hidden="true">🕳️</span>
+        <span>Temné</span><span>vzory</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hlavni-nav" aria-label="Otevřít menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="site-nav" id="hlavni-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="cookies.html">Cookie peklo</a></li>
+          <li><a href="kosik.html" aria-current="page">Košík pastí</a></li>
+          <li><a href="kolo.html">Kolo štěstí</a></li>
+          <li><a href="odber.html">Zrušit odběr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+    <section class="demo-hero">
+      <div class="container">
+
+        <h1>Košík <span class="marker">pastí</span></h1>
+        <p class="lead">Ponožky za 199 Kč. Super cena, že? Zkuste si je koupit a sledujte, jak se částka na konci vyvíjí. Všimněte si i odpočtu nahoře, pojištění ponožek a toho, co všechno máte předzaškrtnuté.</p>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Ukázkový e-shop Ponožkárna 3000">
+      <div class="shop">
+
+        <div class="shop__topbar" id="shop-topbar">
+          <span id="topbar-text">🔥 JEN DNES! Tato cena končí za <strong id="timer">10:00</strong></span>
+        </div>
+
+        <p class="shop__brand" aria-hidden="true">🧦 Ponožkárna 3000 <small>(fiktivní obchod)</small></p>
+
+        <ol class="shop-steps" id="shop-steps" aria-label="Postup objednávky">
+          <li class="is-current"><span>1</span> Produkt</li>
+          <li><span>2</span> Košík</li>
+          <li><span>3</span> Doprava</li>
+          <li><span>4</span> Platba</li>
+        </ol>
+
+
+        <section class="shop-step is-active" data-shop-step="1" aria-labelledby="produkt-nadpis">
+          <div class="product">
+            <div class="product__img" aria-hidden="true">🧦</div>
+            <div class="product__info">
+              <h2 id="produkt-nadpis">Ponožky s kočkou „Mňau Max“</h2>
+              <p class="price">
+                <del>1 299 Kč</del>
+                <strong>199 Kč</strong>
+                <span class="badge">−85 %</span>
+              </p>
+              <p class="scarcity">⚠️ Poslední <strong>2 kusy</strong> za tuto cenu!</p>
+              <p class="viewers">👀 Právě si to prohlíží <strong id="viewers">17</strong> lidí</p>
+              <button type="button" class="btn btn--primary btn--block" data-next>Přidat do košíku</button>
+            </div>
+          </div>
+        </section>
+
+
+        <section class="shop-step" data-shop-step="2" aria-labelledby="kosik-nadpis">
+          <h2 id="kosik-nadpis">Váš košík</h2>
+          <ul class="cart-list">
+            <li class="cart-row">
+              <span>🧦 Ponožky s kočkou „Mňau Max“ (1×)</span>
+              <strong>199 Kč</strong>
+            </li>
+          </ul>
+
+          <h3>Doporučujeme přidat</h3>
+          <ul class="cart-list">
+            <li class="cart-row">
+              <label class="check">
+                <input type="checkbox" checked data-addon="insurance">
+                <span class="check__box"></span>
+                <span class="check__text">Pojištění proti ztrátě druhé ponožky</span>
+              </label>
+              <strong>+49 Kč</strong>
+            </li>
+            <li class="cart-row">
+              <label class="check">
+                <input type="checkbox" checked data-addon="wrap">
+                <span class="check__box"></span>
+                <span class="check__text">Prémiové balení (krabička, mašle, slzy dojetí)</span>
+              </label>
+              <strong>+29 Kč</strong>
+            </li>
+            <li class="cart-row">
+              <label class="check">
+                <input type="checkbox" checked data-addon="news">
+                <span class="check__box"></span>
+                <span class="check__text">Ponožkový newsletter <em>(zdarma*)</em></span>
+              </label>
+              <strong>+0 Kč*</strong>
+            </li>
+          </ul>
+          <p class="tiny">* První měsíc zdarma za 9 Kč.</p>
+
+          <p class="shame" id="shop-shame" role="status" aria-live="polite"></p>
+
+          <div class="mini-total">Celkem: <strong data-total>0 Kč</strong></div>
+
+          <div class="shop-actions">
+            <button type="button" class="btn btn--primary btn--block" data-next>Pokračovat k dopravě →</button>
+            <button type="button" class="link-btn" data-prev>Zpět</button>
+          </div>
+        </section>
+
+
+        <section class="shop-step" data-shop-step="3" aria-labelledby="doprava-nadpis">
+          <h2 id="doprava-nadpis">Doprava</h2>
+          <fieldset class="ship">
+            <legend class="sr-only">Způsob doručení</legend>
+
+            <label class="ship__opt ship__opt--hero">
+              <input type="radio" name="ship" value="express" checked>
+              <span class="ship__body">
+                <strong>🚀 Expresní kurýr (zítra)</strong>
+                <span>Doporučujeme! Vaše ponožky chtějí k vám rychle.</span>
+              </span>
+              <strong>+129 Kč</strong>
+            </label>
+
+            <label class="ship__opt">
+              <input type="radio" name="ship" value="standard">
+              <span class="ship__body">
+                <strong>📦 Standardní doprava</strong>
+                <span>2–3 pracovní dny</span>
+              </span>
+              <strong>+59 Kč</strong>
+            </label>
+
+            <label class="ship__opt ship__opt--faded">
+              <input type="radio" name="ship" value="eco">
+              <span class="ship__body">
+                <strong>🐌 Ekonomická doprava</strong>
+                <span>Doručení během 3–5 měsíců, pokud to kurýr nevzdá</span>
+              </span>
+              <strong>0 Kč</strong>
+            </label>
+          </fieldset>
+
+          <div class="mini-total">Celkem: <strong data-total>0 Kč</strong></div>
+
+          <div class="shop-actions">
+            <button type="button" class="btn btn--primary btn--block" data-next>Pokračovat k platbě →</button>
+            <button type="button" class="link-btn" data-prev>Zpět</button>
+          </div>
+        </section>
+
+
+        <section class="shop-step" data-shop-step="4" aria-labelledby="platba-nadpis">
+          <h2 id="platba-nadpis">Shrnutí objednávky</h2>
+          <ul class="cart-list" id="summary-list"></ul>
+
+          <div class="grand-total">
+            <span>Celkem k úhradě</span>
+            <strong id="grand-total">0 Kč</strong>
+          </div>
+
+          <p class="tiny">Kliknutím na „Zaplatit“ souhlasíte se všemi poplatky, které jsme zapomněli zmínit.</p>
+
+          <div class="shop-actions">
+            <button type="button" class="btn btn--primary btn--block" id="pay-btn">Zaplatit 💳</button>
+            <button type="button" class="link-btn" data-prev>Zpět</button>
+          </div>
+        </section>
+
+ 
+        <section class="shop-step" data-shop-step="5" aria-labelledby="vysledek-nadpis">
+          <h2 id="vysledek-nadpis">Děkujeme za (nedokončený) nákup!</h2>
+          <p>Nic se nezaplatilo, ale kdyby ano, tohle by se stalo:</p>
+
+          <div class="price-compare">
+            <div class="price-compare__item">
+              <span>Cena na začátku</span>
+              <strong>199 Kč</strong>
+            </div>
+            <div class="price-compare__arrow" aria-hidden="true">→</div>
+            <div class="price-compare__item price-compare__item--bad">
+              <span>Cena na konci</span>
+              <strong id="final-price">0 Kč</strong>
+            </div>
+          </div>
+
+          <p id="final-text"></p>
+          <p id="final-resets" class="tiny"></p>
+
+          <div class="shop-actions">
+            <button type="button" class="btn btn--primary btn--block" id="shop-restart">Zkusit znovu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
+    <section class="section" aria-labelledby="rozbor-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="rozbor-nadpis">Co všechno v košíku nebylo v pořádku?</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <h3>Falešný odpočet</h3>
+            <p>Časovač po vypršení tiše naskočil znovu. Skutečná nabídka nikam nespěchala, spěchat jste měli vy.</p>
+          </article>
+          <article class="card">
+            <h3>Lákavá „původní cena“</h3>
+            <p>Přeškrtnutých 1 299 Kč nikdo nikdy nezaplatil. Slouží jen k tomu, aby 199 Kč působilo jako výhodná sleva.</p>
+          </article>
+          <article class="card">
+            <h3>Předzaškrtnuté doplňky</h3>
+            <p>Pojištění, balení i newsletter se do košíku dostaly samy. „Zdarma“ newsletter přitom nebyl úplně zdarma.</p>
+          </article>
+          <article class="card">
+            <h3>Drip pricing</h3>
+            <p>Poplatky se objevovaly po jednom, až když jste byli v posledním kroku. V té chvíli už je nákup „skoro hotový“ a kdo by začínal znovu.</p>
+          </article>
+          <article class="card">
+            <h3>Nejdražší doprava předvybraná</h3>
+            <p>Levná varianta existuje, jen je schovaná na konci seznamu, vybledlá a zní hůř. Výchozí volba rozhoduje.</p>
+          </article>
+          <article class="card">
+            <h3>Zahanbování</h3>
+            <p>Zrušit pojištění? „Opravdu chcete riskovat?“ Strach z ztráty a pocit viny prodávají lépe než cena.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Author: Yarmolenko Maksym 2.D</p>
+    <a href="https://github.com/vase-jmeno/temne-vzory">GitHub</a>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/kosik.js"></script>
+</body>
+</html>

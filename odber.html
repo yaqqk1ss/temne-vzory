@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní ukázka: zrušení odběru newsletteru, ve kterém tlačítko utíká před kurzorem a každý krok je těžší než ten předchozí.">
+  <meta name="theme-color" content="#15122b">
+  <title>Zrušit odběr – Temné vzory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏃</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Temné vzory – úvodní stránka">
+        <span class="brand__icon" aria-hidden="true">🕳️</span>
+        <span>Temné</span><span>vzory</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hlavni-nav" aria-label="Otevřít menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="site-nav" id="hlavni-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="cookies.html">Cookie peklo</a></li>
+          <li><a href="kosik.html">Košík pastí</a></li>
+          <li><a href="kolo.html">Kolo štěstí</a></li>
+          <li><a href="odber.html" aria-current="page">Zrušit odběr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+
+    <section class="demo-hero">
+      <div class="container">
+        <h1>Zrušit <span class="marker">odběr</span></h1>
+        <p class="lead">Přihlásit se k newsletteru zabralo jedno kliknutí. Teď si zkuste odhlásit. Tlačítko „Zrušit odběr“ je poněkud plaché a do cíle vás čeká ještě pár zastávek.</p>
+      </div>
+    </section>
+
+
+    <section class="container" aria-label="Ukázkový newsletter">
+      <div class="unsub">
+
+        <p class="unsub__brand" aria-hidden="true">📧 Slevy, které nechcete <small>(fiktivní newsletter)</small></p>
+
+ 
+        <section class="unsub-step is-active" data-unsub-step="1" aria-labelledby="odber-nadpis">
+          <h2 id="odber-nadpis">Odebíráte náš newsletter</h2>
+          <p>Posíláme vám <strong>17 e-mailů týdně</strong>, všechny jsou „skvělé“. Opravdu je chcete přestat dostávat?</p>
+
+          <div class="arena" id="arena">
+            <button type="button" class="runaway" id="runaway">Zrušit odběr</button>
+            <p class="arena__note" id="arena-note" aria-live="polite"></p>
+          </div>
+
+          <button type="button" class="btn btn--primary btn--block" id="stay-btn">Zůstat a dostávat ještě víc slev 🎁</button>
+          <p class="tiny">Tip: klávesnicí to jde snáz, protože to nikdo nehlídá. Myš i dotyk jsou ale sázka na jistotu… vaši porážku.</p>
+        </section>
+
+ 
+        <section class="unsub-step" data-unsub-step="2" aria-labelledby="anketa-nadpis">
+          <h2 id="anketa-nadpis">Než odejdete, jedna maličkost…</h2>
+          <p>Řekněte nám, proč odcházíte. Povinná odpověď, minimálně <strong>80 znaků</strong>. „Protože mě to otravuje“ neberemo.</p>
+
+          <label for="reason" class="sr-only">Důvod odchodu</label>
+          <textarea id="reason" rows="4" placeholder="Popište svými slovy, co jsme udělali špatně…"></textarea>
+          <p class="tiny" id="reason-count" aria-live="polite">0 / 80 znaků</p>
+
+          <div class="shop-actions">
+            <button type="button" class="btn btn--primary btn--block" id="reason-next" disabled>Pokračovat →</button>
+          </div>
+        </section>
+
+      
+        <section class="unsub-step" data-unsub-step="3" aria-labelledby="shame-nadpis">
+          <h2 id="shame-nadpis">Opravdu chcete přijít o 100% pravdivé superslevy?</h2>
+          <p class="unsub__emoji" aria-hidden="true">😢🐻</p>
+          <p>Náš maskot Medvídek Sleva se právě rozplakal. Ještě to můžete napravit.</p>
+          <button type="button" class="btn btn--primary btn--block" id="shame-stay">Ne, nechci přijít o slevy ❤️</button>
+          <button type="button" class="link-btn" id="shame-leave">Ano, nezajímá mě šetření a rád ubližuji medvídkům</button>
+        </section>
+
+        <section class="unsub-step" data-unsub-step="4" aria-labelledby="robot-nadpis">
+          <h2 id="robot-nadpis">Ještě ověříme, že nejste robot</h2>
+          <p>Nastavte posuvník přesně na hodnotu <strong>73</strong>. Proč 73? Protože.</p>
+
+          <div class="slider-box">
+            <label for="robot-range" class="sr-only">Posuvník pro ověření</label>
+            <input type="range" id="robot-range" min="0" max="100" value="50">
+            <output id="robot-value" for="robot-range">50</output>
+          </div>
+          <p class="shame" id="robot-msg" role="status" aria-live="polite"></p>
+
+          <button type="button" class="btn btn--primary btn--block" id="robot-next" disabled>Dokončit zrušení</button>
+        </section>
+
+       
+        <section class="unsub-step" data-unsub-step="5" aria-labelledby="hotovo-nadpis">
+          <h2 id="hotovo-nadpis">Žádost o zrušení odběru přijata ✅</h2>
+          <p>Odběr bude zrušen během <strong>30 pracovních dnů</strong>. Mezitím vám pošleme potvrzení žádosti, potvrzení potvrzení a anketu spokojenosti.</p>
+
+          <div class="stats" aria-label="Statistiky">
+            <div class="stats__item"><strong id="stat-dodges">0</strong><span>úhybů tlačítka</span></div>
+            <div class="stats__item"><strong id="stat-chars">0</strong><span>znaků v anketě</span></div>
+            <div class="stats__item"><strong id="stat-time">0</strong><span>sekund</span></div>
+          </div>
+          <p class="tiny">Přihlášení trvalo jedno kliknutí. Odhlášení vás stálo mnohem víc. Tomu se říká <em>roach motel</em>.</p>
+
+          <div class="shop-actions">
+            <button type="button" class="btn btn--primary btn--block" id="unsub-restart">Zkusit znovu</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+ 
+    <section class="section" aria-labelledby="rozbor-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="rozbor-nadpis">Jak vás drželi v pasti</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <h3>Roach motel</h3>
+            <p>Dovnitř vás pustili jedním klikem, ven vás pouštějí po pěti krocích. Čím víc úsilí zrušení stojí, tím víc lidí to vzdá.</p>
+          </article>
+          <article class="card">
+            <h3>Utíkající tlačítko</h3>
+            <p>Přehnaný příklad toho, co se děje i v reálu: tlačítko je malé, šedé nebo schované, takže ho člověk těžko najde.</p>
+          </article>
+          <article class="card">
+            <h3>Povinná anketa</h3>
+            <p>Zdržuje a unavuje. Mnoho lidí to po třetím odstavci vzdá, ať už z nechuti, nebo ze zdvořilosti.</p>
+          </article>
+          <article class="card">
+            <h3>Confirmshaming</h3>
+            <p>Odmítnutí je napsané tak, aby se člověk cítil jako sobec. „Rád ubližuji medvídkům“ je sice přehnané, ale podobné formulace opravdu existují.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <footer class="site-footer">
+    <p>Author: Yarmolenko Maksym 2.D</p>
+    <a href="https://github.com/vase-jmeno/temne-vzory">GitHub</a>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/odber.js"></script>
+</body>
+</html>

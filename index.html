@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Temné vzory: vzdělávací a satirický web o klamavých designových vzorech (dark patterns), které si můžete vyzkoušet na vlastní kůži.">
+  <meta name="theme-color" content="#15122b">
+  <title>Temné vzory – úvod</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕳️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Temné vzory – úvodní stránka">
+        <span class="brand__icon" aria-hidden="true">🕳️</span>
+        <span>Temné</span><span>vzory</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hlavni-nav" aria-label="Otevřít menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="site-nav" id="hlavni-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html" aria-current="page">Úvod</a></li>
+          <li><a href="cookies.html">Cookie peklo</a></li>
+          <li><a href="kosik.html">Košík pastí</a></li>
+          <li><a href="kolo.html">Kolo štěstí</a></li>
+          <li><a href="odber.html">Zrušit odběr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+  
+    <section class="hero">
+      <div class="container">
+        <h1>Temné vzory: jak vás web <span class="marker">nenápadně</span> přesvědčí, abyste klikli jinak, než chcete</h1>
+        <p class="lead">Nejdřív si vysvětlíme, co jsou dark patterns. Potom vás do nich necháme spadnout. Pro jistotu s humorem, protože na vlastní chybě se učí nejlíp.</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#co-to-je">Co to vlastně je?</a>
+          <a class="btn btn--ghost" href="#ukazky">Rovnou na ukázky</a>
+        </div>
+
+        <div class="hero__floaters" aria-hidden="true">
+          <span>🍪</span><span>⏳</span><span>🎰</span><span>🏃</span>
+        </div>
+      </div>
+    </section>
+
+  
+    <section class="section" id="co-to-je" aria-labelledby="co-to-je-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="co-to-je-nadpis">Co jsou dark patterns (temné vzory)?</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <div>
+            <p>Temné vzory neboli <strong>klamavé designové vzory</strong> jsou prvky webů a aplikací, které jsou navržené tak, aby vás nenápadně dovedly k něčemu, co byste dobrovolně a s čistou hlavou neudělali. Třeba koupit něco navíc, prozradit víc osobních údajů nebo zůstat u předplatného, které chcete zrušit.</p>
+            <p>Název vymyslel v roce 2010 britský UX designér Harry Brignull. Klíčové je, že nejde o špatný design z nešikovnosti. Jde o design, který <strong>funguje přesně podle plánu</strong>, jenom ne ve váš prospěch.</p>
+          </div>
+          <div class="callout">
+            <p><strong>Jednoduché pravidlo:</strong> Když je cesta, kterou chce firma, široká a svítivá, a cesta, kterou chcete vy, úzká a šedá, máte pravděpodobně před sebou dark pattern.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" aria-labelledby="proc-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="proc-nadpis">Proč vůbec vznikají?</h2>
+          <p class="lead">Málokdo je navrhuje ze zlého úmyslu. Většinou za nimi stojí tabulka s čísly.</p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">📈</span>
+            <h3>Hnací silou je metrika</h3>
+            <p>Týmy se hodnotí podle konverzí, tržeb a počtu přihlášených. Když manipulativní tlačítko zvedne číslo o pár procent, často vyhraje.</p>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">🧪</span>
+            <h3>A/B testy slepě optimalizují</h3>
+            <p>Test nehodnotí férovost. Hodnotí jen to, která verze „vydělala víc“. Postupně tak může vyhrát ta nejagresivnější.</p>
+          </article>
+          <article class="card">
+            <span class="card__icon" aria-hidden="true">🧠</span>
+            <h3>Lidský mozek má zkratky</h3>
+            <p>Spěcháme, bojíme se, že o něco přijdeme, a necháváme předvolené hodnoty. Dark patterns tyhle zkratky systematicky využívají.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="pusobi-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="pusobi-nadpis">Jak na uživatele působí?</h2>
+        </div>
+
+        <ol class="effects">
+          <li>
+            <strong>Tlak času</strong>
+            Odpočet a „poslední kusy“ vyvolají pocit, že musíte jednat hned. Na rozmyšlenou nezbývá čas.
+          </li>
+          <li>
+            <strong>Strach z ochuzení</strong>
+            Lidé nesnášejí ztráty víc, než mají rádi zisky. Proto vám web rád připomene, o co všechno přijdete.
+          </li>
+          <li>
+            <strong>Síla výchozí volby</strong>
+            Co je předzaškrtnuté, to většina lidí nechá. Jedno kliknutí navíc se zdá jako zbytečná námaha.
+          </li>
+          <li>
+            <strong>Únava a vzdání se</strong>
+            Když je odmítnutí zdlouhavé, mnozí to po pár krocích vzdají a kliknou na „Přijmout vše“.
+          </li>
+          <li>
+            <strong>Stud a špatné svědomí</strong>
+            Tlačítko „Ne, nechci ušetřit“ z vás dělá hlupáka, i když jste se rozhodli rozumně.
+          </li>
+          <li>
+            <strong>Pocit viny a ztráty kontroly</strong>
+            Uživatel si nakonec myslí, že chyba byla na jeho straně. Přitom to tak bylo naplánované.
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="ukazky" aria-labelledby="ukazky-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="ukazky-nadpis">Vyberte si, kde chcete spadnout do pasti</h2>
+          <p class="lead">Všechny ukázky jsou fiktivní. Nic se neodesílá, neplatí a neukládá. Můžete bezpečně klikat na všechno.</p>
+        </div>
+
+        <div class="grid grid--2">
+          <a class="card demo-card" href="cookies.html">
+            <span class="card__icon" aria-hidden="true">🍪</span>
+            <h3>Cookie peklo</h3>
+            <p>Přijmout všechno jde jedním klikem. Odmítnout? To si vyžádá trpělivost, nervy a pár životních rozhodnutí.</p>
+            <p class="meter">Míra otravnosti: <strong>★★★★★</strong></p>
+            <div class="demo-card__tags">
+              <span class="tag">Asymetrie voleb</span>
+              <span class="tag">Obstrukce</span>
+              <span class="tag">Únava z rozhodování</span>
+            </div>
+            <span class="demo-card__cta">Vstoupit <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="card demo-card" href="kosik.html">
+            <span class="card__icon" aria-hidden="true">🛒</span>
+            <h3>Košík pastí</h3>
+            <p>Ponožky za 199 Kč. Jak je možné, že na konci platíte jinou částku? Odpočet běží, poplatky přibývají.</p>
+            <p class="meter">Míra otravnosti: <strong>★★★★☆</strong></p>
+            <div class="demo-card__tags">
+              <span class="tag">Skryté poplatky</span>
+              <span class="tag">Falešná naléhavost</span>
+              <span class="tag">Předzaškrtnuto</span>
+            </div>
+            <span class="demo-card__cta">Nakupovat <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="card demo-card" href="kolo.html">
+            <span class="card__icon" aria-hidden="true">🎰</span>
+            <h3>Kolo štěstí</h3>
+            <p>Zatočte a vyhrajte iPhone! Samozřejmě jen teoreticky, protože kolo ví víc, než dává najevo.</p>
+            <p class="meter">Míra otravnosti: <strong>★★★☆☆</strong></p>
+            <div class="demo-card__tags">
+              <span class="tag">Zmanipulovaná výhra</span>
+              <span class="tag">Gamifikace</span>
+              <span class="tag">Sběr e-mailů</span>
+            </div>
+            <span class="demo-card__cta">Zatočit <span aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="card demo-card" href="odber.html">
+            <span class="card__icon" aria-hidden="true">🏃</span>
+            <h3>Zrušit odběr</h3>
+            <p>Tlačítko, které před vámi uteče. A potom ještě anketa, výčitky svědomí a zkouška, že nejste robot.</p>
+            <p class="meter">Míra otravnosti: <strong>★★★★★</strong></p>
+            <div class="demo-card__tags">
+              <span class="tag">Utíkající tlačítko</span>
+              <span class="tag">Roach motel</span>
+              <span class="tag">Confirmshaming</span>
+            </div>
+            <span class="demo-card__cta">Zkusit uniknout <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="branit-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="branit-nadpis">Jak se nenechat napálit?</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <ul class="effects effects--single">
+            <li><strong>Zpomalte</strong>Naléhavost je nejčastější zbraň. Když vám web říká „hned“, nejspíš vám nechce dopřát čas na rozmyšlenou.</li>
+            <li><strong>Čtěte tlačítka</strong>Než kliknete, přečtěte si, co na nich opravdu stojí. A hledejte i ty malé šedé odkazy.</li>
+            <li><strong>Prověřte předvolby</strong>Políčka, která jsou zaškrtnutá předem, si vždy projděte, než zaplatíte.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Author: Yarmolenko Maksym 2.D</p>
+    <a href="https://github.com/vase-jmeno/temne-vzory">GitHub</a>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

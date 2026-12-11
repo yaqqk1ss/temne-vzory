@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interaktivní ukázka: cookie lišta, ve které je přijmutí jedno kliknutí a odmítnutí pořádné dobrodružství.">
+  <meta name="theme-color" content="#15122b">
+  <title>Cookie peklo – Temné vzory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍪</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/demos.css">
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html" aria-label="Temné vzory – úvodní stránka">
+        <span class="brand__icon" aria-hidden="true">🕳️</span>
+        <span>Temné</span><span>vzory</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hlavni-nav" aria-label="Otevřít menu">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="site-nav" id="hlavni-nav" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="index.html">Úvod</a></li>
+          <li><a href="cookies.html" aria-current="page">Cookie peklo</a></li>
+          <li><a href="kosik.html">Košík pastí</a></li>
+          <li><a href="kolo.html">Kolo štěstí</a></li>
+          <li><a href="odber.html">Zrušit odběr</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+   
+    <section class="demo-hero">
+      <div class="container">
+        <h1>Cookie <span class="marker">peklo</span></h1>
+        <p class="lead">Za chvíli se objeví cookie lišta. Zkuste ji <strong>odmítnout</strong>. Přijmout všechno by zabralo jedno kliknutí, ale to by byla příliš snadná lekce. My budeme počítat, kolik vás odmítnutí stálo času a kliknutí.</p>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="falesny-web-nadpis">
+      <div class="fake-site">
+        <p class="fake-site__bar" aria-hidden="true">🔒 www.nejlepsi-babovky.example</p>
+        <h2 id="falesny-web-nadpis">Nejlepší bábovka na světě</h2>
+        <p>Pro dokonalou bábovku potřebujete 250 g mouky, 200 g cukru, 4 vejce a trochu trpělivosti. Troufáme si tvrdit, že trpělivosti budete potřebovat víc než mouky, protože se nejdřív musíte dostat přes cookie lištu.</p>
+        <p>Tento recept vám prozradíme hned, jakmile se vypořádáte se souhlasem. Žádný spěch.</p>
+        <div class="fake-site__actions">
+          <button type="button" class="btn btn--primary" id="znovu-lista">Znovu načíst cookie lištu 🍪</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="poucenie" aria-labelledby="poucenie-nadpis">
+      <div class="container">
+        <div class="section__head">
+          <h2 id="poucenie-nadpis">Jaké triky tu byly použité?</h2>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <h3>1. Velké „Přijmout“, malé „Nastavení“</h3>
+            <p>Souhlas je výrazný žlutý blok přes celou šířku. Nastavení je drobný šedý odkaz. Oko i palec samy zamíří tam, kam chce firma.</p>
+          </article>
+          <article class="card">
+            <h3>2. Odpočet „souhlasu mlčením“</h3>
+            <p>Číslo, které odpočítává, vytváří tlak. Skutečně platný souhlas přitom musí být aktivní a nemůže vzniknout nečinností.</p>
+          </article>
+          <article class="card">
+            <h3>3. Všechno zapnuté předem</h3>
+            <p>Každá kategorie a každý partner začíná jako zapnutý. Vypínat musíte po jednom, zapnout vše je naopak jedno kliknutí.</p>
+          </article>
+          <article class="card">
+            <h3>4. Tlačítko „Odmítnout vše“ neexistuje</h3>
+            <p>V ukázce je zašedlé a nefunguje. V realitě ho často vůbec nenajdete. Zákon přitom chce, aby odmítnutí bylo stejně snadné jako přijetí.</p>
+          </article>
+          <article class="card">
+            <h3>5. Oprávněný zájem</h3>
+            <p>Někteří partneři se vám po vypnutí znovu zapnou, protože údajně mají „oprávněný zájem“. Je to únava z rozhodování v praxi.</p>
+          </article>
+          <article class="card">
+            <h3>6. Confirmshaming a výčitky svědomí</h3>
+            <p>Před odmítnutím vám web připomene, jak smutné budou cookies. Neodmítáte, ale ubližujete sušenkám.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="cookie-overlay" id="cookie-overlay" aria-hidden="true">
+    <div class="cookie-box" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+
+      <p class="cookie-progress" id="cookie-progress" aria-live="polite">Krok 1 z 4</p>
+
+ 
+      <section class="cookie-step is-active" data-step="1">
+        <h2 id="cookie-title">Vaše soukromí je pro nás důležité*</h2>
+        <p class="cookie-small">*ale peníze jsou důležitější. Používáme cookies a podobné technologie k personalizaci obsahu, měření návštěvnosti, vylepšování služeb, cílení reklam, vzájemnému slovnímu žonglování a ke zkoumání, jak dlouho se na obrazovku díváte, než zavřete okno. Pokračováním v prohlížení udělujete souhlas k jejich užití v rozsahu, který si sami zvolíme.</p>
+        <button type="button" class="btn btn--primary btn--block cookie-accept" data-accept="all">Přijmout vše a pokračovat 🍪</button>
+        <p class="cookie-timer">Pokud nic neuděláte, budeme to brát jako souhlas za <strong id="cookie-countdown">15</strong> s.</p>
+        <button type="button" class="link-btn" data-go="2">Další možnosti…</button>
+      </section>
+
+      <section class="cookie-step" data-step="2">
+        <h2>Spravovat předvolby</h2>
+        <ul class="switch-list">
+          <li class="switch-row">
+            <div>
+              <strong>Nezbytné cookies</strong>
+              <span>Bez nich by se web zhroutil. Nebo nám to alespoň tvrdí.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked disabled aria-label="Nezbytné cookies (nelze vypnout)">
+              <span class="switch__slider"></span>
+            </label>
+          </li>
+          <li class="switch-row">
+            <div>
+              <strong>Analytické cookies</strong>
+              <span>Zjišťujeme, kam koukáte, kam klikáte a kde váháte.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked data-category="analytické" aria-label="Analytické cookies">
+              <span class="switch__slider"></span>
+            </label>
+          </li>
+          <li class="switch-row">
+            <div>
+              <strong>Marketingové cookies</strong>
+              <span>Reklamy, které vás budou pronásledovat po celém internetu.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked data-category="marketingové" aria-label="Marketingové cookies">
+              <span class="switch__slider"></span>
+            </label>
+          </li>
+          <li class="switch-row">
+            <div>
+              <strong>Sledování pohybu myši</strong>
+              <span>Pro výzkumné účely. Jaké, to vám neřekneme.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" checked data-category="sledování myši" aria-label="Sledování pohybu myši">
+              <span class="switch__slider"></span>
+            </label>
+          </li>
+        </ul>
+
+        <p class="cookie-shame" id="cookie-shame" role="status" aria-live="polite"></p>
+
+        <button type="button" class="btn btn--primary btn--block cookie-accept" data-accept="all">Uložit a přijmout vše</button>
+        <button type="button" class="link-btn" data-go="3">Uložit moje volby a pokračovat k partnerům →</button>
+      </section>
+
+      <section class="cookie-step" data-step="3">
+        <h2>Naši důvěryhodní partneři (12)</h2>
+        <p class="cookie-small">Každý z nich má vaše soukromí rád. Někteří dokonce víc než vy.</p>
+
+        <ul class="switch-list switch-list--scroll" id="partner-list"></ul>
+
+        <p class="cookie-shame" id="partner-msg" role="status" aria-live="polite"></p>
+
+        <button type="button" class="btn btn--ghost btn--block" disabled>Odmítnout vše (momentálně nedostupné)</button>
+        <button type="button" class="btn btn--primary btn--block cookie-accept" data-accept="all">Přijmout vše</button>
+        <button type="button" class="link-btn" data-go="4">Potvrdit moje volby</button>
+      </section>
+
+      <section class="cookie-step" data-step="4">
+        <h2>Opravdu to chcete udělat?</h2>
+        <p>Vaše cookies budou smutné. Naši partneři také. Jeden z nich se právě rozplakal.</p>
+        <p class="cookie-emoji" aria-hidden="true">🥺🍪</p>
+        <button type="button" class="btn btn--primary btn--block cookie-accept" data-accept="all">Ach ne, přijmu všechno ❤️</button>
+        <button type="button" class="link-btn" data-go="5">Ano, jsem bezcitný a chci jen odmítnout</button>
+      </section>
+
+     
+      <section class="cookie-step" data-step="5">
+        <h2 id="result-title">Hotovo!</h2>
+        <p id="result-text"></p>
+        <div class="stats" aria-label="Statistiky">
+          <div class="stats__item"><strong id="stat-clicks">0</strong><span>kliknutí</span></div>
+          <div class="stats__item"><strong id="stat-time">0</strong><span>sekund</span></div>
+          <div class="stats__item"><strong id="stat-flips">0</strong><span>vzpurných partnerů</span></div>
+        </div>
+        <p id="result-compare" class="cookie-small"></p>
+        <button type="button" class="btn btn--primary btn--block" id="cookie-close">Zavřít a přečíst si rozbor</button>
+        <button type="button" class="link-btn" id="cookie-retry">Zkusit znovu</button>
+      </section>
+
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Author: Yarmolenko Maksym 2.D</p>
+    <a href="https://github.com/vase-jmeno/temne-vzory">GitHub</a>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/cookies.js"></script>
+</body>
+</html>
