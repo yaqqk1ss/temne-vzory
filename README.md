@@ -2,7 +2,7 @@
 
 Vzdělávací a zároveň satirický web o **dark patterns** (klamavých designových vzorech). Návštěvník se nejdřív dozví, co dark patterns jsou, proč vznikají a jak působí, a potom si je na čtyřech přehnaných ukázkách zkusí na vlastní kůži.
 
-- **GitHub repozitář:** https://github.com/vase-jmeno/temne-vzory 
+- **GitHub repozitář:** https://github.com/yaqqk1ss/temne-vzory 
 - **Web na školním serveru:** https://yarmolma25.llmp.spse-net.cz/temne-vzory/
 - **Autor:** Maksym Yarmolenko 2.D 
 
